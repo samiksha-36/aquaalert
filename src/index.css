@@ -1,0 +1,78 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+:root {
+  --card-bg: rgba(15, 30, 45, 0.7);
+  --border-subtle: rgba(30, 150, 181, 0.15);
+}
+
+* { box-sizing: border-box; }
+html { scroll-behavior: smooth; }
+
+body {
+  margin: 0;
+  background: #060f17;
+  color: #e2edf3;
+  font-family: 'DM Sans', sans-serif;
+  -webkit-font-smoothing: antialiased;
+}
+
+::-webkit-scrollbar { width: 6px; }
+::-webkit-scrollbar-track { background: #060f17; }
+::-webkit-scrollbar-thumb { background: #1e6478; border-radius: 3px; }
+
+@layer components {
+  .glass-card {
+    @apply rounded-2xl border backdrop-blur-sm;
+    background: var(--card-bg);
+    border-color: var(--border-subtle);
+  }
+  .btn-primary {
+    @apply px-6 py-3 rounded-xl font-semibold text-sm
+           bg-aqua-500 hover:bg-aqua-400 text-white transition-all duration-200
+           shadow-lg hover:-translate-y-0.5;
+  }
+  .btn-ghost {
+    @apply px-6 py-3 rounded-xl font-semibold text-sm
+           border border-aqua-500/40 text-aqua-400 hover:bg-aqua-500/10
+           transition-all duration-200;
+  }
+  .section-label {
+    @apply text-xs font-mono font-medium tracking-widest uppercase text-aqua-400/70;
+  }
+  .risk-low      { @apply bg-green-500/20 text-green-400 border border-green-500/30; }
+  .risk-moderate { @apply bg-yellow-500/20 text-yellow-400 border border-yellow-500/30; }
+  .risk-high     { @apply bg-orange-500/20 text-orange-400 border border-orange-500/30; }
+  .risk-critical { @apply bg-red-500/20 text-red-400 border border-red-500/30; }
+}
+
+@keyframes shimmer {
+  0%   { background-position: -200% center; }
+  100% { background-position:  200% center; }
+}
+.text-shimmer {
+  background: linear-gradient(90deg, #7dd0e3, #1e96b5, #3fb4ce, #7dd0e3);
+  background-size: 200% auto;
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  animation: shimmer 4s linear infinite;
+}
+
+@keyframes ripple {
+  0%   { transform: scale(1);   opacity: 0.6; }
+  100% { transform: scale(2.5); opacity: 0; }
+}
+.ripple-ring { animation: ripple 2.5s ease-out infinite; }
+
+@keyframes criticalBlink {
+  0%, 100% { opacity: 1; }
+  50%       { opacity: 0.4; }
+}
+.critical-blink { animation: criticalBlink 1s ease infinite; }
+
+@keyframes nodePulse {
+  0%, 100% { box-shadow: 0 0 0 0 rgba(30,150,181,0.5); }
+  50%       { box-shadow: 0 0 0 12px rgba(30,150,181,0); }
+}
+.node-active { animation: nodePulse 1.8s ease infinite; }
